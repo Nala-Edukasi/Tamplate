@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[Nama Sekolah] | Laman Resmi</title>
+<meta name="description" content="Laman resmi [Nama Sekolah]: sambutan kepala sekolah, visi dan misi, penerimaan murid baru, dan pengumuman.">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="icon" type="image/png" href="../assets/logo/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  /* Varian A, Klasik: biru tua dan kuning kuningan, garis tipis seperti bingkai piagam atau ijazah. */
+  :root {
+    --ivory: #FAF7F0;
+    --ivory-deep: #F1ECE0;
+    --photo: #E7E1D3;
+    --rule: #D8CFBC;
+    --navy: #13294B;
+    --navy-deep: #0D1D36;
+    --brass: #9C7A2E;      /* hanya untuk garis dan ornamen */
+    --brass-text: #7A5F22; /* versi kuningan yang lolos kontras untuk teks kecil */
+    --brass-light: #D9C48F;
+    --ink: #3A4556;
+    --muted: #4A5568;
+    --on-navy: #C9D1DE;
+    --gutter: clamp(16px, 6.6vw, 96px);
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--ivory); color: var(--ink); font: 400 17px/1.65 Lato, system-ui, sans-serif; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--brass); outline-offset: 3px; }
+  .wrap { padding-inline: var(--gutter); }
+  h1, h2, h3, .serif { font-family: "Playfair Display", Georgia, serif; color: var(--navy); font-weight: 700; line-height: 1.2; }
+  h2 { font-size: clamp(30px, 3vw, 40px); }
+  .ornament { width: 64px; height: 2px; background: var(--brass); border: 0; }
+  .ph { background: var(--photo); display: grid; place-items: center; color: var(--muted); font-size: 15px; text-align: center; padding: 16px; outline: 1px dashed var(--rule); outline-offset: -8px; }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 14px 28px; border-radius: 2px; border: 1.5px solid var(--navy); font-weight: 700; font-size: 16px; text-decoration: none; transition: background-color .15s, color .15s; }
+  .btn-navy { background: var(--navy); color: #fff; }
+  .btn-navy:hover { background: var(--navy-deep); }
+  .btn-line { color: var(--navy); }
+  .btn-line:hover { background: var(--navy); color: #fff; }
+  .btn-white { background: #fff; border-color: #fff; color: var(--navy); }
+  .btn-white:hover { background: var(--ivory-deep); }
+
+  .utility { background: var(--navy); color: #E4E8F0; font-size: 14px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 24px; padding-block: 10px; }
+
+  .masthead { text-align: center; padding-block: 36px 24px; }
+  /* Logo sementara Nala Edukasi (versi bertumpuk), selalu di latar terang sesuai brand guideline. */
+  .masthead .logo { display: inline-block; padding: 8px; }
+  .masthead .logo img { display: block; height: 100px; width: auto; }
+  .motto { font-family: "Playfair Display", Georgia, serif; font-style: italic; font-size: 18px; color: var(--muted); }
+
+  /* Hanya bilah menu yang menempel; nama sekolah kecil muncul di kiri setelah kepala laman tergulir lewat. */
+  .navbar { position: sticky; top: 0; z-index: 50; background: var(--ivory); border-block: 1px solid var(--brass); display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; min-height: 56px; transition: box-shadow .2s; }
+  .navbar.stuck { box-shadow: 0 4px 16px rgb(19 41 75 / .08); }
+  [id] { scroll-margin-top: 80px; }
+  .mini { display: flex; align-items: center; gap: 10px; opacity: 0; visibility: hidden; transition: opacity .2s, visibility .2s; }
+  .stuck .mini { opacity: 1; visibility: visible; }
+  .mini img { display: block; height: 30px; width: auto; }
+  .menu-btn { display: none; }
+  #menu { grid-column: 2; }
+  #menu ul { display: flex; gap: 0 8px; list-style: none; padding: 0; }
+  #menu a { position: relative; display: block; padding: 16px 14px; font-weight: 700; font-size: 15px; color: var(--navy); text-decoration: none; white-space: nowrap; }
+  #menu a::after { content: ""; position: absolute; left: 14px; right: 14px; bottom: -1px; height: 3px; background: var(--brass); transform: scaleX(0); transition: transform .2s; }
+  #menu a:hover::after, #menu a[aria-current]::after { transform: scaleX(1); }
+  @media (max-width: 1280px) { .mini { display: none; } }
+  @media (max-width: 900px) {
+    .navbar { display: flex; justify-content: space-between; gap: 12px; min-height: 64px; }
+    .mini { display: flex; }
+    .js .menu-btn { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 10px 16px; flex: none; border: 1.5px solid var(--navy); border-radius: 2px; background: var(--ivory); color: var(--navy); font: 700 15px Lato, sans-serif; cursor: pointer; }
+    .menu-btn:hover, .menu-btn[aria-expanded="true"] { background: var(--ivory-deep); }
+    .bars { width: 18px; height: 12px; border-block: 2px solid currentColor; position: relative; }
+    .bars::after { content: ""; position: absolute; left: 0; right: 0; top: 3px; border-top: 2px solid currentColor; }
+    .js #menu { display: none; position: absolute; left: 0; right: 0; top: 100%; background: var(--ivory); border-bottom: 1px solid var(--brass); box-shadow: 0 16px 24px rgb(19 41 75 / .12); padding: 8px var(--gutter) 20px; max-height: calc(100dvh - 80px); overflow-y: auto; }
+    .js #menu.open { display: block; }
+    .js #menu ul { flex-direction: column; }
+    .js #menu a { padding: 16px 4px; border-bottom: 1px solid var(--rule); font-size: 16px; }
+    .js #menu a::after { left: 0; right: auto; top: 14px; bottom: 14px; width: 3px; height: auto; transform: scaleY(0); }
+    .js #menu a[aria-current] { padding-left: 16px; }
+    .js #menu a[aria-current]::after { transform: scaleY(1); }
+    html:not(.js) .navbar { flex-wrap: wrap; }
+    html:not(.js) #menu ul { flex-wrap: wrap; }
+  }
+
+  .hero { text-align: center; padding-block: 72px 96px; }
+  .hero h1 { font-size: clamp(36px, 4.2vw, 60px); }
+  .hero p { font-size: clamp(18px, 1.4vw, 20px); max-width: 36em; margin: 24px auto 32px; }
+  .ctas { display: flex; justify-content: center; flex-wrap: wrap; gap: 16px; }
+  .hero .ph { margin-top: 48px; aspect-ratio: 1248 / 500; }
+
+  .sambutan { display: grid; grid-template-columns: 360px 1fr; gap: 72px; padding-block: 24px 96px; }
+  .sambutan .ph { aspect-ratio: 9 / 11; }
+  .sambutan .body { display: grid; gap: 24px; align-content: start; }
+  .sambutan p { font-size: 18px; max-width: 40em; }
+  .sign b { display: block; font-size: 20px; }
+  .sign span { color: var(--muted); }
+
+  .visi { background: var(--ivory-deep); text-align: center; padding-block: 96px; }
+  .label { font-family: Lato, sans-serif; font-weight: 700; color: var(--brass-text); font-size: 16px; }
+  .visi blockquote { font-family: "Playfair Display", Georgia, serif; font-style: italic; color: var(--navy); font-size: clamp(28px, 2.8vw, 40px); line-height: 1.35; max-width: 22em; margin: 20px auto 28px; }
+  .visi .ornament { margin: 0 auto 28px; }
+  .misi { columns: 2; column-gap: 48px; max-width: 900px; margin: 16px auto 0; text-align: left; font-size: 18px; line-height: 2; padding-left: 1.4em; }
+
+  .penerimaan { background: var(--navy); color: var(--on-navy); padding-block: 96px; }
+  .penerimaan-head { display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: 24px; margin-bottom: 48px; }
+  .penerimaan h2 { color: #fff; font-size: clamp(32px, 3.2vw, 44px); }
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px; list-style: none; padding: 0; }
+  .steps li { border-top: 1px solid var(--brass-light); padding-top: 24px; }
+  .roman { font-family: "Playfair Display", Georgia, serif; font-weight: 700; font-size: 32px; color: var(--brass-light); line-height: 1.2; }
+  .steps h3 { font-family: Lato, sans-serif; color: #fff; font-size: 20px; margin: 10px 0 6px; }
+  .steps p { font-size: 16px; }
+
+  .pengumuman { display: grid; grid-template-columns: 320px 1fr; gap: 72px; padding-block: 96px; }
+  .news { list-style: none; padding: 0; border-top: 1px solid var(--rule); }
+  .news li { display: grid; grid-template-columns: 160px 1fr; gap: 4px 32px; padding-block: 20px; border-bottom: 1px solid var(--rule); }
+  .news time { color: var(--muted); }
+  .news b { color: var(--navy); font-size: 18px; }
+
+  footer { background: var(--navy-deep); color: var(--on-navy); padding-block: 64px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px 72px; font-size: 16px; }
+  footer .serif { color: #fff; font-size: 26px; margin-bottom: 12px; }
+  footer h3 { font-family: Lato, sans-serif; color: var(--brass-light); font-size: 16px; margin-bottom: 12px; }
+  footer address { font-style: normal; }
+  .copy { grid-column: 1 / -1; border-top: 1px solid #2A3B57; padding-top: 24px; font-size: 14px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+  .copy a { color: #fff; text-underline-offset: 4px; }
+
+  @media (max-width: 1000px) {
+    .sambutan, .pengumuman { grid-template-columns: 1fr; gap: 32px; }
+    .sambutan .ph { max-width: 360px; }
+    .steps { grid-template-columns: repeat(2, 1fr); }
+    footer { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 640px) {
+    .hero { padding-block: 48px 64px; }
+    .hero .ph { aspect-ratio: 4 / 3; }
+    .btn { width: 100%; }
+    .misi { columns: 1; }
+    .steps, footer { grid-template-columns: 1fr; }
+    .news li { grid-template-columns: 1fr; }
+    .visi, .penerimaan, .pengumuman { padding-block: 64px; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .navbar, .mini, #menu a::after { transition: none; } }
+  /* Foto dummy dari FigCraft; ganti file di assets/foto dengan foto asli berukuran sama. */
+  img.ph { display: block; width: 100%; height: auto; padding: 0; outline: 0; object-fit: cover; }
+</style>
+</head>
+<body id="atas">
+  <div class="utility wrap">
+    <span>NPSN [isi] · Terakreditasi [peringkat]</span>
+    <span>[(0xx) xxxx-xxxx] · [email sekolah]</span>
+  </div>
+
+  <header class="masthead wrap">
+    <a class="logo" href="#atas"><img src="../assets/logo/nala-stacked.png" width="160" height="100" alt="Nala Edukasi (logo sementara)"></a>
+    <p class="motto">[Moto sekolah]</p>
+  </header>
+  <div class="navbar wrap">
+    <a class="mini" href="#atas"><img src="../assets/logo/nala-horizontal.png" width="132" height="30" alt="Nala Edukasi (logo sementara)"></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><span class="bars" aria-hidden="true"></span><span class="menu-label">Menu</span></button>
+    <nav id="menu" aria-label="Utama">
+      <ul>
+        <li><a href="#sambutan">Sambutan</a></li>
+        <li><a href="#visi-misi">Visi &amp; Misi</a></li>
+        <li><a href="#penerimaan">Penerimaan Murid Baru</a></li>
+        <li><a href="#pengumuman">Pengumuman</a></li>
+        <li><a href="#kontak">Kontak</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <main>
+    <section class="hero wrap">
+      <h1>Selamat datang di [Nama Sekolah]</h1>
+      <p>[Satu kalimat tentang sekolah: berdiri sejak tahun berapa, di bawah yayasan atau negeri, dan di kota mana.]</p>
+      <div class="ctas">
+        <a class="btn btn-navy" href="#penerimaan">Informasi penerimaan murid baru</a>
+        <a class="btn btn-line" href="#sambutan">Baca sambutan kepala sekolah</a>
+      </div>
+      <img class="ph" src="../assets/foto/dummy-gedung-sekolah.jpg" width="1600" height="640" alt="Foto dummy: gedung sekolah" fetchpriority="high">
+    </section>
+
+    <section class="sambutan wrap" id="sambutan">
+      <img class="ph" src="../assets/foto/dummy-kepala-sekolah.jpg" width="880" height="1080" alt="Foto dummy: kepala sekolah" loading="lazy" decoding="async">
+      <div class="body">
+        <h2>Sambutan Kepala Sekolah</h2>
+        <hr class="ornament">
+        <p>[Isi sambutan kepala sekolah. Dua sampai tiga paragraf singkat: siapa sekolah ini, apa yang dijaga, dan ajakan kepada orang tua serta calon murid.]</p>
+        <p>[Paragraf kedua sambutan.]</p>
+        <p class="sign"><b class="serif">[Nama Kepala Sekolah, gelar]</b><span>Kepala [Nama Sekolah]</span></p>
+      </div>
+    </section>
+
+    <section class="visi wrap" id="visi-misi">
+      <h2 class="label">Visi</h2>
+      <blockquote>“[Visi sekolah, satu kalimat.]”</blockquote>
+      <hr class="ornament">
+      <h2 class="label">Misi</h2>
+      <ol class="misi">
+        <li>[Misi pertama]</li><li>[Misi kedua]</li><li>[Misi ketiga]</li><li>[Misi keempat]</li>
+      </ol>
+    </section>
+
+    <section class="penerimaan wrap" id="penerimaan">
+      <div class="penerimaan-head">
+        <h2>Penerimaan Murid Baru<br>Tahun Ajaran [2027/2028]</h2>
+        <a class="btn btn-white" href="#kontak">Hubungi panitia</a>
+      </div>
+      <ol class="steps">
+        <li><span class="roman" aria-hidden="true">I</span><h3>Pendaftaran</h3><p>[Tanggal]. Daring di [laman SPMB] atau langsung di ruang tata usaha.</p></li>
+        <li><span class="roman" aria-hidden="true">II</span><h3>Verifikasi berkas</h3><p>Akta kelahiran, Kartu Keluarga, dan rapor atau ijazah jenjang sebelumnya.</p></li>
+        <li><span class="roman" aria-hidden="true">III</span><h3>Pengumuman</h3><p>[Tanggal]. Diumumkan di laman ini dan papan pengumuman sekolah.</p></li>
+        <li><span class="roman" aria-hidden="true">IV</span><h3>Daftar ulang</h3><p>[Tanggal]. Orang tua atau wali hadir bersama calon murid.</p></li>
+      </ol>
+    </section>
+
+    <section class="pengumuman wrap" id="pengumuman">
+      <h2>Pengumuman</h2>
+      <ul class="news">
+        <li><time>[Tanggal]</time><b>[Judul pengumuman pertama]</b></li>
+        <li><time>[Tanggal]</time><b>[Judul pengumuman kedua]</b></li>
+        <li><time>[Tanggal]</time><b>[Judul pengumuman ketiga]</b></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="wrap" id="kontak">
+    <div>
+      <p class="serif">[NAMA SEKOLAH]</p>
+      <address>[Alamat lengkap sekolah]<br>[Kelurahan, Kecamatan, Kota, Kode Pos]</address>
+    </div>
+    <div>
+      <h3>Kontak</h3>
+      <p>Telepon [(0xx) xxxx-xxxx]<br>WhatsApp [08xx-xxxx-xxxx]<br>[email sekolah]</p>
+    </div>
+    <div>
+      <h3>Jam layanan tata usaha</h3>
+      <p>[Senin sampai Jumat]<br>[07.00 sampai 15.00]</p>
+    </div>
+    <div class="copy"><span>© [Tahun] [Nama Sekolah]</span><a href="#atas">Kembali ke atas</a></div>
+  </footer>
+  <script src="../assets/nav.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/png" href="assets/logo/favicon.png">
+<title>Pilihan Desain Laman Sekolah</title>
+<style>
+  :root { --bg: #F7F7F5; --card: #FFFFFF; --line: #DCDCD6; --ink: #1E1E1C; --soft: #4A4A46; }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: var(--bg); color: var(--ink); font: 400 16px/1.6 system-ui, "Segoe UI", sans-serif; padding: 48px clamp(16px, 5vw, 64px); }
+  h1 { font-size: clamp(26px, 3vw, 34px); line-height: 1.2; }
+  .lead { color: var(--soft); max-width: 46em; margin: 12px 0 36px; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  article { background: var(--card); border: 1px solid var(--line); border-top: 6px solid var(--c); padding: 24px; display: flex; flex-direction: column; gap: 14px; }
+  h2 { font-size: 20px; }
+  .fit { color: var(--soft); }
+  h3 { font-size: 14px; margin-top: 4px; }
+  ul { padding-left: 1.2em; color: var(--soft); }
+  a.open { margin-top: auto; display: inline-flex; justify-content: center; min-height: 44px; align-items: center; background: var(--c); color: #fff; font-weight: 700; text-decoration: none; padding: 10px 18px; }
+  a.open:hover { filter: brightness(1.15); }
+  a.open:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+  <h1>Tiga pilihan desain laman resmi sekolah</h1>
+  <p class="lead">Ketiganya netral jenjang: bisa dipakai SD, SMP, SMA, SMK, maupun madrasah. Isinya sama (sambutan, visi dan misi, penerimaan murid baru, pengumuman, kontak), yang berbeda adalah kesan dan cara penyajiannya. Teks dalam kurung siku perlu diganti dengan data sekolah.</p>
+
+  <div class="grid">
+    <article style="--c:#13294B">
+      <h2>A. Klasik</h2>
+      <p class="fit">Biru tua dan kuningan, huruf berkait, susunan simetris di tengah seperti piagam.</p>
+      <h3>Kelebihan</h3>
+      <ul><li>Paling terasa berwibawa dan bertradisi</li><li>Lambang dan moto tampil menonjol di kepala laman</li><li>Cocok untuk sekolah lama, yayasan, dan sekolah berasrama</li></ul>
+      <h3>Kekurangan</h3>
+      <ul><li>Bisa terasa kaku untuk SD atau TK</li><li>Susunan di tengah memakan ruang, perlu gulir lebih panjang</li><li>Huruf berkait kurang nyaman untuk teks panjang di HP</li></ul>
+      <a class="open" href="klasik/index.html">Buka varian A</a>
+    </article>
+
+    <article style="--c:#17432F">
+      <h2>B. Resmi Modern</h2>
+      <p class="fit">Hijau tua, satu jenis huruf, tabel profil dan panel layanan cepat seperti laman layanan publik.</p>
+      <h3>Kelebihan</h3>
+      <ul><li>Paling cepat dibaca dan dicari informasinya</li><li>Paling mudah diisi dan dirawat admin sekolah</li><li>Tetap rapi walau foto sekolah seadanya</li></ul>
+      <h3>Kekurangan</h3>
+      <ul><li>Kesan emosionalnya paling rendah</li><li>Mirip laman dinas, kurang membedakan dari sekolah lain</li><li>Kurang kuat untuk promosi sekolah swasta</li></ul>
+      <a class="open" href="resmi/index.html">Buka varian B</a>
+    </article>
+
+    <article style="--c:#6B1D2A">
+      <h2>C. Editorial</h2>
+      <p class="fit">Merah marun, foto lebar, kutipan besar, susunan seperti majalah sekolah.</p>
+      <h3>Kelebihan</h3>
+      <ul><li>Paling berkesan untuk citra dan promosi</li><li>Sambutan dan visi tampil seperti pernyataan, bukan sekadar teks</li><li>Cocok untuk sekolah swasta yang bersaing menarik murid</li></ul>
+      <h3>Kekurangan</h3>
+      <ul><li>Butuh foto asli berkualitas tinggi, tanpa itu desainnya jatuh</li><li>Pengumuman utama perlu foto setiap kali diperbarui</li><li>Paling banyak aset yang harus disiapkan</li></ul>
+      <a class="open" href="editorial/index.html">Buka varian C</a>
+    </article>
+  </div>
+</body>
+</html>
